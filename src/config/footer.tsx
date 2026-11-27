@@ -1,5 +1,6 @@
 
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { SiGmail } from "react-icons/si";
 
 const footerOptions = [
@@ -16,7 +17,7 @@ const footerOptions = [
     {
         title: "Twitter",
         href: "https://x.com/shivani62_ace",
-        icon: <FaTwitter />,
+        icon: <FaXTwitter />,
     },
     {
         title: "Mail",

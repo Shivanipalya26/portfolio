@@ -1,70 +1,76 @@
 import Layout from "@/styles/template/layout";
-import { Card } from "../card";
+import { CalendarDays, FileText, Mail } from "lucide-react";
+import footerOptions from "@/config/footer";
+
+const iconButtonClass =
+  "flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-400 transition-colors duration-200 hover:border-neutral-600 hover:text-white";
+
+const socialOptions = footerOptions.filter((option) => option.title !== "Mail");
 
 const HomeSection = () => {
   return (
     <section id="home" className="flex justify-center">
       <Layout>
-        <div className="pt-20 md:pt-32 text-justify tracking-widest">
-          <div className="space-y-6 ">
-            <h1>
-              Hey, I am <span className="text-orange-400">Shivani Palya</span>,
-              an aspiring{" "}
-              <span className="text-orange-400">Software Engineer</span> and
-              Tech Enthusiast.{" "}
-            </h1>
-            <h1>
-              I'm always curious and eager to explore new technologies. Lately,
-              I've been diving into full-stack development, and open-source
-              contributions.
-            </h1>
-            <h1>
-              Outside the world of code, you’ll find me with a camera in hand
-              📸, painting my next idea 🎨, or diving into books that expand the
-              way I think 📚. I also enjoy creating visual designs and grooving
-              to my favorite music playlists. Stay tuned — I'll be uploading
-              some of my creative work here soon!
-            </h1>
-            <blockquote className="border-l-4 border-gray-400 pl-4 italic text-gray-500">
-              "Create with curiosity. Build with purpose."
-            </blockquote>
-
-            <h1>
-              I'm embracing the journey. Whether it's diving deeper into
-              development, exploring design, or contributing to communities, I'm
-              open to wherever my passion and opportunities lead me. I’m not
-              limited to a fixed path — I believe the most exciting
-              opportunities are often the ones we least expect.
-            </h1>
-          </div>
-
-          <div className="pt-14">
-            <Card className="p-6 bg-gray-900">
-              <h2 className="text-3xl font-semibold text-center p-2">
-                Tech Stack
-              </h2>
-              <div className="space-y-2 mb-4 pt-4">
-                <h2 className=" text-orange-400">Languages</h2>
-                <p className="text-gray-300">
-                  TypeScript, JavaScript, Python, C++, Golang
-                </p>
+        <div className="pt-20 md:pt-20">
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+              <div className="space-y-2">
+                <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-neutral-100">
+                  Shivani
+                </h1>
+                <h1 className="mt-2 text-neutral-400 tracking-wide">
+                  Software Engineer <span className="text-neutral-400">·</span>{" "}
+                  Building Products
+                </h1>
               </div>
 
-              <div className="space-y-2 mb-4">
-                <h2 className=" text-orange-400">Frameworks & Libraries</h2>
-                <p className="text-gray-300">
-                  React, Next.js, Node.js, Express, Tailwind CSS, Redux, Zustand
-                </p>
+              <div className="flex items-center gap-2 pt-1">
+                {socialOptions.map(({ title, href, icon }) => (
+                  <a
+                    key={title}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={title}
+                    className={`${iconButtonClass} [&_svg]:h-[18px] [&_svg]:w-[18px]`}
+                  >
+                    {icon}
+                  </a>
+                ))}
               </div>
+            </div>
 
-              <div className="space-y-2 mb-4">
-                <h2 className=" text-orange-400">Tools & Platforms</h2>
-                <p className="text-gray-300">
-                  Docker, Redis, Postman, Supabase, Prisma, MongoDB, Vercel,
-                  Figma, Git, GitHub
-                </p>
+            <h1 className="tracking-widest">
+              I'm always interested in exploring new ideas, working across
+              different areas of technology, and turning ideas into working
+              products."
+            </h1>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="https://cal.com/shivani-palya/15min"
+                className="inline-flex items-center gap-2 rounded-full border border-white bg-white px-4 py-2.5 text-sm font-medium text-black transition-all duration-200 hover:border-neutral-500 hover:bg-neutral-200 hover:text-grey-900"
+              >
+                <CalendarDays size={16} strokeWidth={1.7} />
+                Schedule a call
+              </a>
+              <div className="flex items-center gap-1">
+                <a
+                  href="mailto:shivanipalya55@gmail.com"
+                  className="relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-neutral-200 transition-colors duration-200 hover:text-white after:absolute after:bottom-1 after:left-4 after:h-px after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-[calc(100%-2rem)]"
+                >
+                  <Mail size={16} strokeWidth={1.7} />
+                  Email me
+                </a>
+                <a
+                  href="/resume.pdf"
+                  className="relative inline-flex items-center gap-2 -ml-3 px-4 py-2.5 text-sm font-medium text-neutral-200 transition-colors duration-200 hover:text-white after:absolute after:bottom-1 after:left-4 after:h-px after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-[calc(100%-2rem)]"
+                >
+                  <FileText size={16} strokeWidth={1.7} />
+                  Resume
+                </a>
               </div>
-            </Card>
+            </div>
           </div>
         </div>
       </Layout>

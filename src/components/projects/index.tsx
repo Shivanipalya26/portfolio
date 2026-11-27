@@ -1,76 +1,106 @@
 import Layout from "@/styles/template/layout";
-import SectionHeading from "../sectionHeading";
-import { Card } from "../card";
-import { FaGithub } from "react-icons/fa";
-import { ExternalLink } from "lucide-react";
-import { projects } from "@/config/projects";
+import { ExternalLink, Github } from "lucide-react";
+import { projects, type Project } from "@/config/projects";
+import TagList from "../tagList";
+
+const MAX_TAGS = 3;
+const MAX_PROJECTS = 5;
+
+const IconLink = ({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={label}
+    className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-900/80 text-neutral-200 backdrop-blur transition hover:bg-neutral-800 hover:text-white md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-300"
+  >
+    {children}
+  </a>
+);
+
+const ProjectCard = ({ project }: { project: Project }) => {
+  const href = project.liveUrl || project.githubUrl;
+
+  return (
+    <article className="group">
+      <div className="relative aspect-video overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 transition-colors group-hover:border-neutral-600">
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.title}`}
+          className="block h-full w-full"
+        >
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-neutral-900 to-neutral-800">
+              <span className="px-4 text-center text-3xl font-semibold tracking-tight text-neutral-700 md:text-4xl">
+                {project.title}
+              </span>
+            </div>
+          )}
+        </a>
+
+        <div className="absolute right-3 top-3 flex gap-2">
+          {project.githubUrl && (
+            <IconLink
+              href={project.githubUrl}
+              label={`${project.title} on GitHub`}
+            >
+              <Github size={18} strokeWidth={1.7} />
+            </IconLink>
+          )}
+
+          {project.liveUrl && (
+            <IconLink
+              href={project.liveUrl}
+              label={`${project.title} live site`}
+            >
+              <ExternalLink size={18} strokeWidth={1.7} />
+            </IconLink>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-col gap-2">
+        <h3 className="text-lg font-semibold tracking-tight text-neutral-100">
+          {project.title}
+        </h3>
+        <TagList tags={project.technologies} max={MAX_TAGS} />
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-neutral-400">
+        {project.description}
+      </p>
+    </article>
+  );
+};
 
 const Projects = () => {
   return (
-    <section id="projects" className="flex justify-center pt-20 md:pt-40">
+    <section id="projects" className="flex justify-center pt-12">
       <Layout>
-        <div>
-          <SectionHeading
-            title="What have i Built?"
-            subtitle="Featured Work"
-            description="From simple ideas to functional products, these projects reflect not just what I’ve built — but how I’ve grown through each experience."
-          />
-          <div className="pt-12" />
+        <h2 className="border-l-2 border-neutral-500 pl-3 text-xl font-semibold tracking-tight text-neutral-100">
+          Things I've built
+        </h2>
 
-          <div className="space-y-8">
-            {projects.map((project) => (
-              <Card key={project.id} className="p-6 space-y-4 shadow-lg">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h2 className="text-2xl font-semibold text-orange-400">
-                      {project.title}
-                    </h2>
-
-                    <div className="flex gap-4 pt-4">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          className="text-2xl text-red-300"
-                        >
-                          <FaGithub />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          className=" text-red-300 hover:underline"
-                        >
-                          <ExternalLink />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  <p className="text-gray-300 text-justify tracking-wider md:tracking-widest">
-                    {project.description}
-                  </p>
-
-                  <div>
-                    <h3 className="font-medium text-gray-400 pt-2">
-                      Tech Stack:
-                    </h3>
-                    <ul className="flex flex-wrap gap-2 mt-1">
-                      {project.technologies.map((tech, index) => (
-                        <li
-                          key={index}
-                          className="bg-orange-100/80 text-orange-800 text-sm px-4 py-1.5 rounded-full shadow-sm hover:shadow-md transition-shadow duration-200"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
+        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+          {projects.slice(0, MAX_PROJECTS).map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </div>
       </Layout>
     </section>
